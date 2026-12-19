@@ -36,7 +36,7 @@ function leerPalabras(texto) {
 }
 
 // Recorre el JSON del sumario y devuelve una lista plana de disposiciones:
-// { id, titulo, departamento, seccion, url, pdf }
+// { id, titulo, departamento, seccion, codigoSeccion, url, pdf }
 function extraerDisposiciones(sumario) {
   const resultado = [];
   for (const diario of comoLista(sumario.diario)) {
@@ -54,6 +54,7 @@ function extraerDisposiciones(sumario) {
             titulo: item.titulo,
             departamento: dep.nombre,
             seccion: seccion.nombre,
+            codigoSeccion: seccion.codigo, // '1', '2A', '2B', '3', '4', '5A', '5B'
             url: item.url_html,
             pdf: item.url_pdf && item.url_pdf.texto,
           });

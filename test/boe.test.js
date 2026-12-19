@@ -20,7 +20,7 @@ test('extraerDisposiciones recorre todo el sumario', () => {
   const lista = extraerDisposiciones(ejemplo.data.sumario);
   assert.ok(lista.length > 50);
   for (const d of lista) {
-    assert.ok(d.id && d.titulo && d.departamento && d.url, 'falta algún campo en ' + d.id);
+    assert.ok(d.id && d.titulo && d.departamento && d.url && d.codigoSeccion, 'falta algún campo en ' + d.id);
   }
 });
 

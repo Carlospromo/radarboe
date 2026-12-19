@@ -13,12 +13,20 @@ Boletín Oficial del Estado publica algo que nos afecta.
 3. **Aviso**: el botón «Copiar aviso para correo» copia un resumen en texto
    (títulos y enlaces, agrupados por departamento) listo para pegar en un correo.
 
+4. **Filtro por secciones**: casillas para elegir qué secciones del BOE mirar.
+   Por defecto se muestran *Normas* (I), *Nombramientos* (II.A) y *Otras
+   disposiciones* (III); quedan fuera *Oposiciones* (II.B), *Justicia* (IV),
+   *Licitaciones* (V.A) y *Anuncios* (V.B), que suelen ser ruido. El filtro es
+   inmediato y la página avisa de cuántas coincidencias quedan en secciones no
+   marcadas, para que nada pase desapercibido. El aviso para correo indica la
+   sección de cada disposición.
+
 La búsqueda no distingue mayúsculas ni tildes («subvencion» encuentra «subvención»)
 y busca el texto dentro del título («vivienda» también encuentra «viviendas»).
 
-Las palabras clave se recuerdan en el navegador y quedan en la dirección de la
+Las palabras clave y las secciones se recuerdan en el navegador y quedan en la dirección de la
 página, así que se puede guardar en favoritos, por ejemplo:
-`https://tu-app.up.railway.app/?palabras=vivienda,alquiler`
+`https://tu-app.up.railway.app/?palabras=vivienda,alquiler&secciones=1,2A,3`
 
 ## Qué no hace
 
