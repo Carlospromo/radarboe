@@ -1,0 +1,115 @@
+/* Estilos de Radar BOE: sencillos y pensados primero para el móvil. */
+
+:root {
+  --rojo: #b3261e;
+  --texto: #1d1d1f;
+  --suave: #5f6368;
+  --borde: #dadce0;
+  --fondo: #f6f6f4;
+  --tarjeta: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+header, main, footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header { padding-top: 20px; }
+h1 { margin: 0; color: var(--rojo); font-size: 1.6rem; }
+.subtitulo { margin: 4px 0 16px; color: var(--suave); }
+
+/* Formulario */
+form {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+label { font-weight: 600; }
+.ayuda { font-weight: 400; color: var(--suave); }
+
+input[type="text"] {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 12px;
+  font-size: 16px; /* 16px evita el zoom automático en iPhone */
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.periodo { border: 0; padding: 0; margin: 0 0 12px; }
+.periodo legend { font-weight: 600; margin-bottom: 6px; }
+.periodo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  margin-right: 16px;
+  padding: 6px 0; /* zona táctil más grande */
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  background: var(--rojo);
+  color: #fff;
+}
+button:disabled { opacity: 0.6; cursor: wait; }
+
+#estado { color: var(--suave); margin: 16px 0 8px; }
+#estado.error { color: var(--rojo); font-weight: 600; }
+
+#zona-aviso { margin-bottom: 16px; }
+#boton-copiar { background: var(--texto); }
+#copiado { display: block; margin-top: 6px; color: #1e7b34; font-weight: 600; }
+
+/* Resultados */
+.departamento {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.departamento h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin: 0 0 8px;
+}
+.departamento ul { list-style: none; margin: 0; padding: 0; }
+.departamento li { padding: 10px 0; border-top: 1px solid var(--borde); }
+.departamento li:first-child { border-top: 0; }
+.departamento a { color: var(--texto); text-decoration: none; }
+.departamento a:hover, .departamento a:focus { text-decoration: underline; }
+
+.meta { font-size: 0.85rem; color: var(--suave); margin-top: 4px; }
+.meta a { color: var(--suave); text-decoration: underline; }
+
+footer { color: var(--suave); font-size: 0.85rem; padding: 24px 16px 32px; }
+footer a { color: var(--suave); }
+
+/* En pantallas grandes, el botón no ocupa todo el ancho */
+@media (min-width: 600px) {
+  button { width: auto; padding: 10px 24px; }
+}

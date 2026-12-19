@@ -1,0 +1,14 @@
+{
+  "name": "radarboe",
+  "version": "1.0.0",
+  "description": "Radar BOE: disposiciones del BOE que contienen tus palabras clave",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

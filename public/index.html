@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar BOE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='none' stroke='%23b3261e' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%23b3261e'/></svg>">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Radar BOE</h1>
+    <p class="subtitulo">Disposiciones del Boletín Oficial del Estado que contienen tus palabras clave</p>
+  </header>
+
+  <main>
+    <!-- Formulario de búsqueda -->
+    <form id="formulario">
+      <label for="palabras">Palabras clave <span class="ayuda">(separadas por comas)</span></label>
+      <input id="palabras" name="palabras" type="text" autocomplete="off"
+             placeholder="vivienda, alquiler, subvenciones" required>
+
+      <fieldset class="periodo">
+        <legend>Periodo</legend>
+        <label><input type="radio" name="periodo" value="hoy" checked> Radar del día</label>
+        <label><input type="radio" name="periodo" value="semana"> Últimos 7 días</label>
+      </fieldset>
+
+      <button type="submit" id="boton-buscar">Buscar</button>
+    </form>
+
+    <!-- Estado: cargando, errores, resumen -->
+    <p id="estado" role="status" aria-live="polite"></p>
+
+    <!-- Botón para copiar el aviso (función 3) -->
+    <div id="zona-aviso" hidden>
+      <button type="button" id="boton-copiar">Copiar aviso para correo</button>
+      <span id="copiado" aria-live="polite"></span>
+    </div>
+
+    <!-- Resultados agrupados por departamento -->
+    <div id="resultados"></div>
+  </main>
+
+  <footer>
+    Fuente: <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener">API de datos abiertos del BOE</a>.
+    Solo se busca en el título de cada disposición.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
