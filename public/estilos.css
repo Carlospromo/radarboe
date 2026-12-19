@@ -1,138 +1,313 @@
-/* Estilos de Radar BOE: sencillos y pensados primero para el móvil. */
+/* Estilos de Radar BOE.
+   Estilo institucional: azul marino, turquesa y un toque amarillo,
+   tipografía Roboto, esquinas rectas y rótulos en mayúsculas espaciadas.
+   Pensado primero para el móvil; en pantallas anchas, el panel de búsqueda
+   se coloca a la derecha del título. */
 
 :root {
-  --rojo: #b3261e;
-  --texto: #1d1d1f;
-  --suave: #5f6368;
-  --borde: #dadce0;
-  --fondo: #f6f6f4;
-  --tarjeta: #ffffff;
+  --marino: #0b1e45;        /* barra superior, botones, títulos */
+  --marino-claro: #142c5c;
+  --turquesa: #1f7d8c;      /* panel de búsqueda */
+  --turquesa-vivo: #2ec4c6; /* detalles */
+  --amarillo: #f2c230;      /* subrayado de títulos */
+  --texto: #1d2433;
+  --suave: #5b6475;
+  --borde: #d7dbe3;
+  --fondo: #f3f5f8;
+  --blanco: #ffffff;
+  --letra: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--letra);
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--texto);
   background: var(--fondo);
 }
 
-header, main, footer {
-  max-width: 760px;
+.contenedor {
+  max-width: 1140px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
-header { padding-top: 20px; }
-h1 { margin: 0; color: var(--rojo); font-size: 1.6rem; }
-.subtitulo { margin: 4px 0 16px; color: var(--suave); }
+/* ---------- Barra superior ---------- */
+.cabecera { background: var(--marino); color: var(--blanco); }
+.cabecera-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blanco);
+  text-decoration: none;
+}
+.marca-icono {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--turquesa-vivo);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--amarillo) 0 4px, transparent 5px);
+}
+.marca-nombre { font-size: 1.5rem; font-weight: 300; letter-spacing: 0.08em; }
+.marca-nombre strong { font-weight: 700; color: var(--turquesa-vivo); }
+.marca-lema {
+  display: none; /* solo en pantallas anchas */
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: #c9d2e3;
+  padding-left: 10px;
+}
+.cabecera-enlace {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.cabecera-enlace:hover { text-decoration: underline; }
 
-/* Formulario */
-form {
-  background: var(--tarjeta);
-  border: 1px solid var(--borde);
-  border-radius: 10px;
-  padding: 16px;
+/* ---------- Migas ---------- */
+.migas {
+  background: var(--marino);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c9d2e3;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 0;
+}
+.migas span { margin: 0 8px; opacity: 0.6; }
+.migas strong { color: var(--blanco); font-weight: 700; }
+
+/* ---------- Portada ---------- */
+/* Fondo azul con círculos concéntricos que recuerdan a un radar */
+.portada {
+  color: var(--blanco);
+  background:
+    repeating-radial-gradient(circle at 20% 45%, rgba(46, 196, 198, 0.10) 0 1px, transparent 2px 70px),
+    linear-gradient(120deg, var(--marino) 0%, var(--marino-claro) 60%, #1b3a6b 100%);
+}
+.portada-rejilla { padding-top: 32px; }
+.antetitulo {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.portada h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.entradilla { margin: 16px 0 28px; max-width: 34em; color: #dbe3f1; font-weight: 300; }
+
+/* ---------- Panel de búsqueda (turquesa) ---------- */
+.panel {
+  background: var(--turquesa);
+  color: var(--blanco);
+  padding: 24px 20px;
+  margin: 0 -16px; /* en el móvil ocupa todo el ancho */
+}
+.panel-titulo {
+  margin: 0 0 20px;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* Rayita amarilla bajo el título */
+.panel-titulo::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 12px;
+  background: var(--amarillo);
 }
 
-label { font-weight: 600; }
-.ayuda { font-weight: 400; color: var(--suave); }
+.panel label { font-weight: 500; }
+.ayuda { font-weight: 300; opacity: 0.85; }
 
 input[type="text"] {
   display: block;
   width: 100%;
-  margin: 6px 0 12px;
-  padding: 12px;
+  margin: 6px 0 16px;
+  padding: 10px 12px;
+  font-family: var(--letra);
   font-size: 16px; /* 16px evita el zoom automático en iPhone */
-  border: 1px solid var(--borde);
-  border-radius: 8px;
+  color: var(--texto);
+  border: 0;
+  border-radius: 0;
+}
+input[type="text"]:focus { outline: 3px solid var(--amarillo); outline-offset: 0; }
+
+input[type="radio"], input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--marino);
 }
 
-.periodo { border: 0; padding: 0; margin: 0 0 12px; }
-.periodo legend { font-weight: 600; margin-bottom: 6px; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend { font-weight: 500; margin-bottom: 4px; padding: 0; }
+
 .periodo label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-weight: 400;
-  margin-right: 16px;
+  margin-right: 20px;
   padding: 6px 0; /* zona táctil más grande */
 }
 
-/* Casillas de secciones: dos columnas en el móvil, más en pantallas anchas */
-.secciones { border: 0; padding: 0; margin: 0 0 16px; }
-.secciones legend { font-weight: 600; margin-bottom: 6px; }
+/* Casillas de secciones: dos columnas en el móvil */
 #secciones {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 0 12px;
 }
 #secciones label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-weight: 400;
   padding: 6px 0;
 }
 
 button {
-  width: 100%;
-  padding: 12px;
+  font-family: var(--letra);
   font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
   border: 0;
+  border-radius: 0;
   cursor: pointer;
-  background: var(--rojo);
-  color: #fff;
+  color: var(--blanco);
+  background: var(--marino);
 }
+button:hover { background: var(--marino-claro); }
 button:disabled { opacity: 0.6; cursor: wait; }
+#boton-buscar { width: 100%; padding: 12px; margin-top: 4px; }
 
-#estado { color: var(--suave); margin: 16px 0 8px; }
-#estado.error { color: var(--rojo); font-weight: 600; }
-
-#zona-aviso { margin-bottom: 16px; }
-#boton-copiar { background: var(--texto); }
-#copiado { display: block; margin-top: 6px; color: #1e7b34; font-weight: 600; }
-
-/* Resultados */
-.departamento {
-  background: var(--tarjeta);
-  border: 1px solid var(--borde);
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin-bottom: 12px;
+/* ---------- Franja de datos ---------- */
+.franja { background: var(--blanco); border-bottom: 1px solid var(--borde); }
+.franja-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* móvil: 2 columnas */
+  align-items: stretch;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  gap: 12px 0;
 }
-.departamento h2 {
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
+.dato {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4px 12px;
+}
+.dato:nth-child(odd) { border-right: 1px solid var(--borde); }
+.dato-valor { font-size: 1.15rem; color: var(--texto); }
+.dato-texto {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--suave);
+}
+.boton-aviso {
+  grid-column: 1 / -1;
+  padding: 14px 20px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+/* ---------- Mensajes ---------- */
+#estado { color: var(--suave); margin: 20px 0 0; }
+#estado:empty, #copiado:empty { display: none; }
+#estado.error { color: #b3261e; font-weight: 500; }
+#copiado {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: #e3f4ef;
+  border-left: 4px solid #1e8a5a;
+  color: #14583a;
+  font-weight: 500;
+}
+
+/* ---------- Resultados ---------- */
+#resultados { padding: 20px 0 8px; }
+.departamento {
+  background: var(--blanco);
+  border-left: 4px solid var(--turquesa);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(11, 30, 69, 0.08);
+}
+.departamento h2 {
   margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marino);
 }
 .departamento ul { list-style: none; margin: 0; padding: 0; }
-.departamento li { padding: 10px 0; border-top: 1px solid var(--borde); }
+.departamento li { padding: 12px 0; border-top: 1px solid var(--borde); }
 .departamento li:first-child { border-top: 0; }
-.departamento a { color: var(--texto); text-decoration: none; }
-.departamento a:hover, .departamento a:focus { text-decoration: underline; }
+.departamento li > a { color: var(--texto); text-decoration: none; }
+.departamento li > a:hover, .departamento li > a:focus { color: var(--turquesa); text-decoration: underline; }
 
-.meta { font-size: 0.85rem; color: var(--suave); margin-top: 4px; }
+.meta { font-size: 0.85rem; color: var(--suave); margin-top: 6px; }
 .etiqueta-seccion {
   display: inline-block;
-  padding: 0 6px;
-  border-radius: 4px;
-  background: #eceff1;
-  color: var(--texto);
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--marino);
+  color: var(--blanco);
 }
-.meta a { color: var(--suave); text-decoration: underline; }
+.meta a { color: var(--turquesa); }
 
-footer { color: var(--suave); font-size: 0.85rem; padding: 24px 16px 32px; }
-footer a { color: var(--suave); }
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: 24px;
+  padding: 24px 0 32px;
+  background: var(--marino);
+  color: #c9d2e3;
+  font-size: 0.85rem;
+}
+.pie a { color: var(--blanco); }
 
-/* En pantallas grandes, el botón no ocupa todo el ancho */
-@media (min-width: 600px) {
-  button { width: auto; padding: 10px 24px; }
+/* ---------- Pantallas anchas ---------- */
+@media (min-width: 900px) {
+  .marca-lema { display: block; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+
+  /* Título a la izquierda, panel a la derecha, como una portada */
+  .portada-rejilla {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 48px;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .portada h1 { font-size: 3.4rem; font-weight: 300; }
+  .panel { margin: 0; padding: 28px 32px; }
+
+  /* Franja en una sola fila con separadores verticales */
+  .franja-fila { grid-template-columns: repeat(4, 1fr) auto; gap: 0; }
+  .dato { border-right: 1px solid var(--borde); }
+  .boton-aviso { grid-column: auto; margin-left: 24px; }
 }

@@ -3,54 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1e45">
   <title>Radar BOE</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='none' stroke='%23b3261e' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%23b3261e'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1e45'/><circle cx='50' cy='50' r='32' fill='none' stroke='%232ec4c6' stroke-width='8'/><circle cx='50' cy='50' r='10' fill='%23f2c230'/></svg>">
+  <!-- Tipografía Roboto (si no carga, se usa la del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
-  <header>
-    <h1>Radar BOE</h1>
-    <p class="subtitulo">Disposiciones del Boletín Oficial del Estado que contienen tus palabras clave</p>
+  <!-- Barra superior azul marino -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="/">
+        <span class="marca-icono" aria-hidden="true"></span>
+        <span class="marca-nombre">RADAR<strong>BOE</strong></span>
+        <span class="marca-lema">Vigilancia diaria<br>del Boletín Oficial</span>
+      </a>
+      <a class="cabecera-enlace" href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener">Datos abiertos</a>
+    </div>
   </header>
 
-  <main>
-    <!-- Formulario de búsqueda -->
-    <form id="formulario">
-      <label for="palabras">Palabras clave <span class="ayuda">(separadas por comas)</span></label>
-      <input id="palabras" name="palabras" type="text" autocomplete="off"
-             placeholder="vivienda, alquiler, subvenciones" required>
-
-      <fieldset class="periodo">
-        <legend>Periodo</legend>
-        <label><input type="radio" name="periodo" value="hoy" checked> Radar del día</label>
-        <label><input type="radio" name="periodo" value="semana"> Últimos 7 días</label>
-      </fieldset>
-
-      <!-- Secciones del BOE: las casillas las crea app.js -->
-      <fieldset class="secciones">
-        <legend>Secciones</legend>
-        <div id="secciones"></div>
-      </fieldset>
-
-      <button type="submit" id="boton-buscar">Buscar</button>
-    </form>
-
-    <!-- Estado: cargando, errores, resumen -->
-    <p id="estado" role="status" aria-live="polite"></p>
-
-    <!-- Botón para copiar el aviso (función 3) -->
-    <div id="zona-aviso" hidden>
-      <button type="button" id="boton-copiar">Copiar aviso para correo</button>
-      <span id="copiado" aria-live="polite"></span>
+  <!-- Franja de migas, como orientación -->
+  <nav class="migas" aria-label="Ruta">
+    <div class="contenedor">
+      Radar BOE <span>/</span> Sumario del BOE <span>/</span> <strong id="migas-periodo">Radar del día</strong>
     </div>
+  </nav>
+
+  <!-- Portada: título a la izquierda y panel de búsqueda a la derecha -->
+  <section class="portada">
+    <div class="contenedor portada-rejilla">
+      <div class="portada-texto">
+        <p class="antetitulo">Radar del</p>
+        <h1>Boletín Oficial del Estado</h1>
+        <p class="entradilla">Las disposiciones que contienen tus palabras clave, por departamento y con enlace al documento oficial.</p>
+      </div>
+
+      <form id="formulario" class="panel">
+        <h2 class="panel-titulo">Buscar en el BOE</h2>
+
+        <label for="palabras">Palabras clave <span class="ayuda">(separadas por comas)</span></label>
+        <input id="palabras" name="palabras" type="text" autocomplete="off"
+               placeholder="vivienda, alquiler, subvenciones" required>
+
+        <fieldset class="periodo">
+          <legend>Periodo</legend>
+          <label><input type="radio" name="periodo" value="hoy" checked> Radar del día</label>
+          <label><input type="radio" name="periodo" value="semana"> Últimos 7 días</label>
+        </fieldset>
+
+        <!-- Secciones del BOE: las casillas las crea app.js -->
+        <fieldset class="secciones">
+          <legend>Secciones</legend>
+          <div id="secciones"></div>
+        </fieldset>
+
+        <button type="submit" id="boton-buscar">Buscar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Franja de datos del resultado y botón del aviso (función 3) -->
+  <section id="franja" class="franja" hidden>
+    <div class="contenedor franja-fila">
+      <div class="dato"><span class="dato-valor" id="dato-periodo"></span><span class="dato-texto">Periodo</span></div>
+      <div class="dato"><span class="dato-valor" id="dato-visibles"></span><span class="dato-texto">Coincidencias</span></div>
+      <div class="dato"><span class="dato-valor" id="dato-ocultos"></span><span class="dato-texto">En otras secciones</span></div>
+      <div class="dato"><span class="dato-valor" id="dato-total"></span><span class="dato-texto">Disposiciones revisadas</span></div>
+      <button type="button" id="boton-copiar" class="boton-aviso">Copiar aviso<br>para correo</button>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <!-- Mensajes: cargando, errores, avisos -->
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p id="copiado" aria-live="polite"></p>
 
     <!-- Resultados agrupados por departamento -->
     <div id="resultados"></div>
   </main>
 
-  <footer>
-    Fuente: <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener">API de datos abiertos del BOE</a>.
-    Solo se busca en el título de cada disposición.
+  <footer class="pie">
+    <div class="contenedor">
+      Fuente: <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener">API de datos abiertos del BOE</a>.
+      Solo se busca en el título de cada disposición.
+    </div>
   </footer>
 
   <script src="/app.js"></script>

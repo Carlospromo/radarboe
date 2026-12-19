@@ -8,10 +8,16 @@ const campoPalabras = document.getElementById('palabras');
 const cajaSecciones = document.getElementById('secciones');
 const botonBuscar = document.getElementById('boton-buscar');
 const estado = document.getElementById('estado');
-const zonaAviso = document.getElementById('zona-aviso');
+const franja = document.getElementById('franja');
 const botonCopiar = document.getElementById('boton-copiar');
 const copiado = document.getElementById('copiado');
 const contenedor = document.getElementById('resultados');
+const migasPeriodo = document.getElementById('migas-periodo');
+
+// Escribe un valor en una celda de la franja de datos.
+function ponerDato(id, valor) {
+  document.getElementById(id).textContent = valor;
+}
 
 // Secciones del sumario del BOE. "codigo" es el que da la API.
 // Por defecto se muestran las que suelen interesar a un gabinete de
@@ -162,24 +168,31 @@ function mostrar() {
   const datos = ultimo;
   const { visibles, ocultos, elegidas } = aplicarFiltro(datos);
 
-  let texto;
+  // Mensaje solo cuando hay algo que avisar; las cifras van en la franja.
+  let texto = '';
   if (datos.periodo === 'hoy' && !datos.fecha) {
     texto = 'No se ha encontrado ningún BOE publicado en los últimos días.';
   } else if (elegidas.length === 0) {
     texto = 'Marca al menos una sección para ver resultados.';
-  } else {
-    texto = `${describirPeriodo(datos)}: ${visibles.length} ${visibles.length === 1 ? 'disposición' : 'disposiciones'} con tus palabras clave en las secciones elegidas.`;
-    if (ocultos > 0) {
-      texto += ` Hay ${ocultos} más en secciones no marcadas.`;
-    }
-    if (datos.periodo === 'hoy' && !datos.esHoy) {
-      texto = 'Hoy no hay BOE (o aún no se ha publicado). Se muestra el último. ' + texto;
-    }
+  } else if (visibles.length === 0) {
+    texto = 'No hay disposiciones con tus palabras clave en las secciones elegidas.';
+  }
+  if (datos.periodo === 'hoy' && datos.fecha && !datos.esHoy) {
+    texto = `Hoy no hay BOE (o aún no se ha publicado). Se muestra el del ${fechaES(datos.fecha)}. ` + texto;
   }
   estado.className = '';
   estado.textContent = texto;
+
+  // Franja de datos
+  ponerDato('dato-periodo', datos.periodo === 'semana'
+    ? `${fechaES(datos.desde).slice(0, 5)} – ${fechaES(datos.hasta).slice(0, 5)}`
+    : (datos.fecha ? fechaES(datos.fecha) : '—'));
+  ponerDato('dato-visibles', visibles.length);
+  ponerDato('dato-ocultos', ocultos);
+  ponerDato('dato-total', datos.total.toLocaleString('es-ES'));
+  franja.hidden = false;
+
   pintar(visibles, datos.periodo === 'semana');
-  zonaAviso.hidden = false;
   copiado.textContent = '';
 }
 
@@ -234,7 +247,9 @@ async function copiarTexto(texto) {
 
 // Lanza la búsqueda contra nuestro servidor.
 // El servidor devuelve todas las secciones; el filtro se aplica aquí.
-async function buscar() {
+// Si "bajar" es true, al terminar la página baja hasta los resultados
+// (útil en el móvil, donde el formulario ocupa toda la pantalla).
+async function buscar(bajar) {
   const palabras = campoPalabras.value.trim();
   const periodo = formulario.periodo.value;
   if (!palabras) return;
@@ -245,7 +260,8 @@ async function buscar() {
   estado.textContent = periodo === 'semana'
     ? 'Consultando los sumarios de los últimos 7 días…'
     : 'Consultando el sumario del BOE…';
-  zonaAviso.hidden = true;
+  franja.hidden = true;
+  migasPeriodo.textContent = periodo === 'semana' ? 'Últimos 7 días' : 'Radar del día';
   copiado.textContent = '';
   contenedor.innerHTML = '';
   ultimo = null;
@@ -256,6 +272,7 @@ async function buscar() {
     if (!respuesta.ok) throw new Error(datos.error || 'Error desconocido');
     ultimo = datos;
     mostrar();
+    if (bajar) franja.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     estado.className = 'error';
     estado.textContent = err.message;
@@ -268,13 +285,13 @@ async function buscar() {
 
 formulario.addEventListener('submit', (e) => {
   e.preventDefault();
-  buscar();
+  buscar(true);
 });
 
 // Al cambiar de periodo, repetimos la búsqueda si ya hay palabras.
 for (const radio of formulario.periodo) {
   radio.addEventListener('change', () => {
-    if (campoPalabras.value.trim()) buscar();
+    if (campoPalabras.value.trim()) buscar(true);
   });
 }
 
@@ -305,7 +322,10 @@ botonCopiar.addEventListener('click', async () => {
     : secciones.split(',');
   crearCasillas(marcadas);
 
-  if (params.get('periodo') === 'semana') formulario.periodo.value = 'semana';
+  if (params.get('periodo') === 'semana') {
+    formulario.periodo.value = 'semana';
+    migasPeriodo.textContent = 'Últimos 7 días';
+  }
   campoPalabras.value = palabras;
   if (palabras) buscar();
 })();
